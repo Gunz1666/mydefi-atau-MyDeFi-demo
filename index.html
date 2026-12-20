@@ -3,46 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyDeFi - IOPN Chain</title>
+  <title>MyDeFi Demo — Swap UI</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gradient-to-br from-purple-950 to-black text-white min-h-screen p-6">
   <div class="max-w-md mx-auto pt-10">
     <div class="flex justify-between items-center mb-10">
-      <h1 class="text-5xl font-bold">💎 MyDeFi</h1>
-      <div class="text-right">
-        <div class="text-green-400">● Connected on IOPN</div>
-        <div class="text-xs font-mono">0x1234…abcd</div>
-      </div>
+      <h1 class="text-4xl font-bold">MyDeFi</h1>
+      <span class="text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-400/40 rounded-full px-3 py-1">DEMO UI</span>
     </div>
-    
-    <h2 class="text-4xl font-bold text-center mb-6">DeFi on IOPN Chain</h2>
-    <p class="text-center text-purple-300 mb-8">Swap • Stake • Earn</p>
-    
+
+    <h2 class="text-3xl font-bold text-center mb-2">Swap Demo</h2>
+    <p class="text-center text-purple-300 mb-8">Simulasi antarmuka swap — bukan transaksi sungguhan</p>
+
     <div class="bg-white/10 rounded-3xl p-8">
-      <h3 class="text-2xl font-bold text-center mb-6">Instant Swap</h3>
-      
-      <div class="bg-black/50 rounded-2xl p-6 mb-4">
-        <div class="flex justify-between text-3xl">
-          <span>1250</span>
-          <span class="font-bold">IOPN</span>
-        </div>
-      </div>
-      
-      <div class="text-center text-4xl my-6 text-purple-400">↓</div>
-      
-      <div class="bg-black/50 rounded-2xl p-6">
-        <div class="flex justify-between text-3xl">
-          <span>8942</span>
-          <span class="font-bold">MYD</span>
-        </div>
+      <label class="text-sm text-purple-300" for="amountIn">Kamu kirim</label>
+      <div class="bg-black/50 rounded-2xl p-6 mt-2 flex items-center justify-between gap-4">
+        <input id="amountIn" type="number" min="0" value="1250"
+               class="bg-transparent text-3xl w-full outline-none" aria-label="Jumlah IOPN">
+        <span class="font-bold text-xl">IOPN</span>
       </div>
 
-      <button onclick="alert('✅ Swap Berhasil!\n\n1250 IOPN → 8,942 MYD\nWallet: 0x1234…abcd')" 
-              class="w-full mt-8 py-6 bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl text-2xl font-bold">
-        SWAP NOW
+      <div class="text-center text-3xl my-4 text-purple-400">↓</div>
+
+      <label class="text-sm text-purple-300" for="amountOut">Kamu terima (estimasi demo)</label>
+      <div class="bg-black/50 rounded-2xl p-6 mt-2 flex items-center justify-between gap-4">
+        <input id="amountOut" type="text" readonly
+               class="bg-transparent text-3xl w-full outline-none" aria-label="Estimasi MYD">
+        <span class="font-bold text-xl">MYD</span>
+      </div>
+
+      <p class="text-xs text-purple-300 mt-4">Kurs demo: 1 IOPN = 7,1536 MYD. Angka hanya untuk simulasi tampilan.</p>
+
+      <button id="swapBtn"
+              class="w-full mt-6 py-5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl text-xl font-bold">
+        Simulasi Swap
       </button>
+      <p id="result" class="text-center text-sm text-green-300 mt-4" role="status"></p>
     </div>
+
+    <p class="text-center text-xs text-purple-400 mt-8">
+      Proyek belajar: tidak terhubung ke wallet atau jaringan mana pun, dan tidak memindahkan dana.
+    </p>
   </div>
+
+  <script>
+    const RATE = 7.1536;
+    const amountIn = document.getElementById('amountIn');
+    const amountOut = document.getElementById('amountOut');
+    const result = document.getElementById('result');
+
+    function update() {
+      const value = parseFloat(amountIn.value) || 0;
+      amountOut.value = (value * RATE).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+      result.textContent = '';
+    }
+
+    amountIn.addEventListener('input', update);
+    document.getElementById('swapBtn').addEventListener('click', () => {
+      const value = parseFloat(amountIn.value) || 0;
+      result.textContent = value > 0
+        ? `Simulasi: ${value.toLocaleString('id-ID')} IOPN → ${amountOut.value} MYD (demo, tidak ada transaksi)`
+        : 'Isi jumlah dulu untuk simulasi.';
+    });
+    update();
+  </script>
 </body>
 </html>

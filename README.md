@@ -1,12 +1,14 @@
 # MyDeFi Demo
 
-Demo DeFi sederhana tanpa izin (permissionless), dibuat untuk belajar cara kerja aplikasi keuangan terdesentralisasi.
+Demo antarmuka (UI) swap DeFi dalam satu halaman web, dibuat untuk belajar cara kerja tampilan aplikasi keuangan terdesentralisasi.
+
+> **Status:** demo UI. Halaman ini simulasi tampilan saja — tidak terhubung ke wallet atau jaringan mana pun, dan tidak memindahkan dana.
 
 ## Tentang
 
-- Antarmuka web sederhana dalam satu file `index.html`
-- Konsep swap, stake, dan earn dalam satu halaman
-- Dibuat untuk pembelajaran, bukan untuk dana sungguhan
+- Antarmuka swap interaktif dalam satu file `index.html`
+- Input jumlah IOPN, estimasi terima MYD dihitung langsung dengan kurs demo
+- Tombol simulasi menampilkan ringkasan, tanpa transaksi sungguhan
 
 ## Cara membuka
 
